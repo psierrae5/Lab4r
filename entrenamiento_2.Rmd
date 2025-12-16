@@ -31,7 +31,10 @@ library(DT)
 
 Este documento presenta un **análisis exploratorio de datos** utilizando el
 dataset **mtcars**, incluido en R.
-El objetivo principal es realizarun análisis del conjunto.
+El objetivo principal es:
+- Realizar un análisis del conjunto.
+- Crear tablas con las librerías Kable y DT.
+- Crear gráficos en un documento markdown de R.
 
 # Análisis de datos
 
