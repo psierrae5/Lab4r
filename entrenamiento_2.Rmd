@@ -1,0 +1,103 @@
+---
+title: "Análisis Exploratorio del Dataset mtcars"
+author: "autor"
+date: "2025-12-16"
+output: 
+  html_document:
+    theme: journal
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+```{r librerias, include=FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(kableExtra)
+library(DT)
+```
+
+# Introducción
+
+Este documento presenta un **análisis exploratorio de datos** utilizando el
+dataset **mtcars**, incluido en R.
+El objetivo principal es realizarun análisis del conjunto.
+
+# Análisis de datos
+
+## Carga del dataset
+
+```{r}
+data(mtcars)
+df <- as.data.frame(mtcars)
+```
+
+## Tabla estática (kable)
+
+```{r}
+df %>%
+  head() %>%
+  kbl(
+    caption = "Primeras filas del dataset mtcars",
+    digits = 2
+  ) %>%
+  kable_minimal(full_width = FALSE)
+```
+
+## Tabla interactiva (DT)
+
+```{r}
+DT::datatable(
+  df,
+  rownames = TRUE,
+  caption = "Tabla interactiva del dataset mtcars",
+  options = list(pageLength = 10)
+)
+```
+
+## Gráfico de dispersión
+
+```{r}
+ggplot(df, aes(x = hp, y = mpg, color = factor(cyl))) +
+  geom_point(size = 3) +
+  labs(
+    title = "Relación entre Potencia y Consumo",
+    x = "Potencia (hp)",
+    y = "Consumo (mpg)",
+    color = "Cilindros"
+  ) +
+  theme_minimal()
+```
+
+## Resumen por cilindros
+
+```{r}
+df %>%
+  group_by(cyl) %>%
+  summarise(
+    Consumo_medio = mean(mpg),
+    Potencia_maxima = max(hp),
+    .groups = "drop"
+  ) %>%
+  kbl(
+    caption = "Resumen de consumo y potencia por cilindros",
+    digits = 2
+  ) %>%
+  kable_minimal(full_width = FALSE)
+```
+
+# Conclusiones
+
+1. Los vehículos con **menos cilindros** presentan mayor eficiencia.
+2. Existe una **relación inversa** entre potencia y consumo.
+3. La combinación de tablas y gráficos facilita la interpretación de los datos.
